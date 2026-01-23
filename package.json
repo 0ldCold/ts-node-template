@@ -1,0 +1,39 @@
+{
+  "name": "ts-node-template",
+  "type": "module",
+  "scripts": {
+    "---RUN": "",
+    "start": "tsx ./src/index.ts",
+    "dev": "tsx watch ./src/index.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "---CHECK": "",
+    "types-check": "tsc --noEmit",
+    "format:check": "prettier --check \"**/*.{js,jsx,css,json,ts,tsx}\"",
+    "format:fix": "prettier --write \"**/*.{js,jsx,css,html,json,ts,tsx}\"",
+    "check-deps": "depcruise --config .dependency-cruiser.cjs src",
+    "lint:check": "eslint --cache \"**/*.{js,jsx,ts,tsx}\"",
+    "lint:fix": "eslint --cache --fix \"**/*.{js,jsx,ts,tsx}\"",
+    "full-check": "yarn types-check && yarn format:check && yarn check-deps && yarn lint:check && yarn test:watch",
+    "full-fix": "yarn format:fix && yarn lint:fix"
+  },
+  "engines": {
+    "node": "^22.18.0"
+  },
+  "packageManager": "yarn@4.12.0",
+  "devDependencies": {
+    "@eslint/js": "9.39.1",
+    "@types/node": "22.19.1",
+    "dependency-cruiser": "17.3.2",
+    "eslint": "9.39.1",
+    "eslint-config-prettier": "10.1.8",
+    "globals": "16.5.0",
+    "prettier": "3.7.4",
+    "ts-node": "10.9.2",
+    "tsx": "4.21.0",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.48.1",
+    "vite": "7.3.1",
+    "vitest": "4.0.18"
+  }
+}
